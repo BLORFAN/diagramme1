@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tutoriel interactif – Créer des diagrammes (Contexte, Exigences, Mission, Cas d’utilisation)</title>
+
+<style>
+/* ================== STYLE CLASSE / DISTANCE ================== */
+:root{
+  --blue:#006699;
+  --blue2:#004466;
+  --bg:#f4f6f8;
+  --card:#ffffff;
+  --qbg:#eef6ff;
+  --abg:#e8fbe8;
+  --ok:#2e8b57;
+}
+
+body{
+  font-family: Arial, sans-serif;
+  background:var(--bg);
+  margin:0;
+  padding:26px;
+  font-size:22px;            /* lisible en classe */
+  line-height:1.65;
+  user-select:none;
+}
+
+h1{
+  text-align:center;
+  color:#003366;
+  font-size:40px;
+  margin:0 0 18px 0;
+}
+
+.topbar{
+  background:var(--card);
+  border-radius:14px;
+  padding:18px 18px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.12);
+  margin-bottom:22px;
+}
+
+.badge{
+  display:inline-block;
+  padding:6px 10px;
+  border-radius:999px;
+  background:#eef6ff;
+  border:2px solid #d9ecff;
+  margin:6px 8px 0 0;
+  font-weight:700;
+}
+
+.section{
+  background:var(--card);
+  padding:26px;
+  margin-bottom:26px;
+  border-radius:14px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.15);
+}
+
+.section h2{
+  color:var(--blue);
+  font-size:32px;
+  margin:0 0 10px 0;
+}
+
+.section p{
+  margin:10px 0;
+}
+
+.grid2{
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:16px;
+}
+@media(min-width:1100px){
+  .grid2{ grid-template-columns: 1fr 1fr; }
+}
+
+img{
+  max-width:95%;
+  display:block;
+  margin:22px auto;
+  border:3px solid #ccc;
+  border-radius:12px;
+}
+
+button{
+  background:var(--blue);
+  color:#fff;
+  border:none;
+  padding:14px 22px;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:22px;
+  margin-top:10px;
+}
+button:hover{ background:var(--blue2); }
+
+.smallbtn{
+  padding:10px 14px;
+  font-size:20px;
+}
+
+.hidden{ display:none; }
+
+.note{
+  background:#fff7e6;
+  border-left:8px solid #ffb84d;
+  padding:16px;
+  border-radius:10px;
+  margin-top:14px;
+}
+
+.question{
+  background:var(--qbg);
+  padding:18px;
+  border-left:8px solid var(--blue);
+  margin-top:18px;
+  font-size:24px;
+  border-radius:10px;
+}
+
+.reponse{
+  background:var(--abg);
+  padding:18px;
+  border-left:8px solid var(--ok);
+  margin-top:12px;
+  border-radius:10px;
+}
+
+.steps{
+  background:#f8fbff;
+  border:2px solid #d9ecff;
+  border-radius:12px;
+  padding:16px;
+}
+
+.steps h3{
+  margin:0 0 10px 0;
+  font-size:26px;
+  color:#0b3b5a;
+}
+
+.steps ol{
+  margin:10px 0 0 24px;
+}
+
+.steps li{
+  margin:10px 0;
+}
+
+.kpi{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:8px 0 0 0;
+}
+.kpi span{
+  background:#eef6ff;
+  border:2px solid #d9ecff;
+  padding:8px 12px;
+  border-radius:999px;
+  font-weight:700;
+}
+
+input[type="radio"]{ transform:scale(1.6); margin-right:10px; }
+input[type="password"]{
+  padding:10px;
+  font-size:22px;
+  border:1px solid #cfcfcf;
+  border-radius:10px;
+  width:min(520px, 100%);
+}
+
+hr{
+  border:none;
+  height:2px;
+  background:#e7eef5;
+  margin:18px 0;
+}
+
+footer{
+  text-align:center;
+  margin-top:40px;
+  font-size:20px;
+  color:#555;
+}
+
+.teacherBox{
+  background:#f1fff5;
+  border:2px dashed #73c98b;
+  padding:18px;
+  border-radius:12px;
+  margin-top:14px;
+}
+
+.teacherTag{
+  display:inline-block;
+  font-weight:800;
+  color:#1f7a3b;
+  margin-bottom:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <h1>📘 Tutoriel interactif – Créer des diagrammes (SII / STI2D)</h1>
+  <div class="kpi">
+    <span>✅ Contexte</span>
+    <span>✅ Exigences</span>
+    <span>✅ Mission</span>
+    <span>✅ Cas d’utilisation</span>
+    <span>🎬 Animation</span>
+    <span>📝 QCM</span>
+    <span>🔐 Mode enseignant</span>
+  </div>
+  <p style="margin-top:10px;">
+    Objectif : apprendre à <b>construire étape par étape</b> les diagrammes fondamentaux d’analyse fonctionnelle et d’ingénierie système,
+    puis s’auto-évaluer.
+  </p>
+  <div class="note">
+    <b>📁 Images attendues dans le dossier <code>images/</code> :</b><br>
+    - <code>Créer un diagramme de contexte.png</code><br>
+    - <code>Créer un diagramme de exigences.png</code><br>
+    - <code>Créer un diagramme de mission.png</code><br>
+    - <code>Créer un diagramme de cas d'utilisation.png</code>
+  </div>
+</div>
+
+<!-- ================== 1) CONTEXTE ================== -->
+<div class="section">
+  <h2>1️⃣ Diagramme de Contexte – Comment le créer (étape par étape)</h2>
+  <p><b>But :</b> définir le système et ses interactions avec l’extérieur (acteurs, flux d’énergie, flux d’information).</p>
+
+  <div class="grid2">
+    <div class="steps">
+      <h3>✅ Étapes de création</h3>
+      <ol>
+        <li><b>Nommer le système</b> (ex. “Station PV autonome”, “Serrure connectée”, “Robot suiveur”).</li>
+        <li><b>Lister les acteurs externes</b> : utilisateur, réseau, environnement, maintenance, capteurs, source d’énergie…</li>
+        <li><b>Classer les échanges</b> : énergie (E), information (I), matière (M).</li>
+        <li><b>Tracer le système au centre</b> (bloc) et les acteurs autour.</li>
+        <li><b>Relier par des flèches</b> (sens de l’échange) + nommer chaque flux (ex. “Commande”, “Mesure”, “Alimentation”).</li>
+        <li><b>Vérifier</b> : aucun acteur interne dans ce diagramme (uniquement “extérieur ↔ système”).</li>
+      </ol>
+      <div class="note">
+        <b>Astuce :</b> si un élément “peut être remplacé” sans changer le système, c’est souvent un <b>acteur externe</b>.
+      </div>
+    </div>
+
+    <div>
+      <button onclick="toggle('img1')">Afficher / Masquer l’exemple (image)</button>
+      <div id="img1" class="hidden">
+        <img src="images/Créer un diagramme de contexte.png" alt="Créer un diagramme de contexte">
+      </div>
+
+      <div class="question">🔴 Question : Quels sont les acteurs externes du système ?</div>
+      <button class="smallbtn" onclick="toggle('rep1')">Afficher / Masquer la réponse</button>
+      <div id="rep1" class="reponse hidden">
+        Les acteurs externes sont ceux qui <b>interagissent</b> avec le système sans en faire partie :
+        <b>utilisateur</b>, <b>environnement</b>, <b>réseau / alimentation</b>, <b>maintenance</b>, <b>capteurs externes</b>,
+        <b>systèmes voisins</b>, etc. Ils échangent des flux (information/énergie/matière).
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================== 2) EXIGENCES ================== -->
+<div class="section">
+  <h2>2️⃣ Diagramme des Exigences – Comment le créer (étape par étape)</h2>
+  <p><b>But :</b> formaliser les contraintes et performances à respecter (sécurité, normes, environnement, coût, ergonomie, etc.).</p>
+
+  <div class="grid2">
+    <div class="steps">
+      <h3>✅ Étapes de création</h3>
+      <ol>
+        <li><b>Définir le besoin</b> (phrase simple : “Le système doit …”).</li>
+        <li><b>Recenser les exigences</b> (fonctionnelles + non fonctionnelles) : sécurité, énergie, précision, durée de vie, poids, IP, normes…</li>
+        <li><b>Rédiger chaque exigence</b> avec un verbe “doit” (ex. “Le système doit être…”, “Le système doit permettre…”).</li>
+        <li><b>Ajouter des critères mesurables</b> (ex. tension, puissance, précision, temps de réponse, niveau sonore…).</li>
+        <li><b>Associer une vérification</b> : test, inspection, calcul, simulation, essai.</li>
+        <li><b>Prioriser</b> : critique / important / confort (ou P1/P2/P3).</li>
+      </ol>
+      <div class="note">
+        <b>Astuce :</b> une bonne exigence = <b>claire + mesurable + vérifiable</b>.
+      </div>
+    </div>
+
+    <div>
+      <button onclick="toggle('img2')">Afficher / Masquer l’exemple (image)</button>
+      <div id="img2" class="hidden">
+        <img src="images/Créer un diagramme de exigences.png" alt="Créer un diagramme de exigences">
+      </div>
+
+      <div class="question">🔴 Question : Quelle exigence est prioritaire ?</div>
+      <button class="smallbtn" onclick="toggle('rep2')">Afficher / Masquer la réponse</button>
+      <div id="rep2" class="reponse hidden">
+        L’exigence prioritaire est généralement celle qui conditionne la <b>sécurité</b> ou le <b>fonctionnement minimal</b> :
+        respect des normes, protection des utilisateurs, limites électriques/thermiques, fiabilité essentielle.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================== 3) MISSION ================== -->
+<div class="section">
+  <h2>3️⃣ Diagramme de Mission – Comment le créer (étape par étape)</h2>
+  <p><b>But :</b> exprimer la finalité globale du système : <b>pourquoi il existe</b> et quel service principal il rend.</p>
+
+  <div class="grid2">
+    <div class="steps">
+      <h3>✅ Étapes de création</h3>
+      <ol>
+        <li><b>Identifier le bénéficiaire</b> (utilisateur final, entreprise, collectivité…)</li>
+        <li><b>Formuler la mission principale</b> (phrase courte : “Permettre de…”, “Assurer…”, “Produire…”).</li>
+        <li><b>Définir les missions secondaires</b> (service additionnel : informer, sécuriser, enregistrer, optimiser…).</li>
+        <li><b>Préciser le contexte d’usage</b> (lieu, conditions, contraintes majeures).</li>
+        <li><b>Vérifier la cohérence</b> : la mission doit être en accord avec le contexte et les exigences.</li>
+      </ol>
+      <div class="note">
+        <b>Astuce :</b> la mission ne dit pas “comment”, elle dit <b>ce que le système doit accomplir</b>.
+      </div>
+    </div>
+
+    <div>
+      <button onclick="toggle('img3')">Afficher / Masquer l’exemple (image)</button>
+      <div id="img3" class="hidden">
+        <img src="images/Créer un diagramme de mission.png" alt="Créer un diagramme de mission">
+      </div>
+
+      <div class="question">🔴 Question : Quelle est la mission principale du système ?</div>
+      <button class="smallbtn" onclick="toggle('rep3')">Afficher / Masquer la réponse</button>
+      <div id="rep3" class="reponse hidden">
+        La mission principale est le <b>service global</b> rendu (produire, protéger, mesurer, commander, informer, déplacer…).
+        Elle doit être formulée simplement et rester <b>indépendante de la solution technique</b>.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================== 4) CAS D'UTILISATION ================== -->
+<div class="section">
+  <h2>4️⃣ Diagramme de Cas d’Utilisation – Comment le créer (étape par étape)</h2>
+  <p><b>But :</b> représenter les interactions entre les <b>acteurs</b> (utilisateurs/systèmes externes) et les <b>fonctions</b> offertes par le système.</p>
+
+  <div class="grid2">
+    <div class="steps">
+      <h3>✅ Étapes de création</h3>
+      <ol>
+        <li><b>Définir les acteurs</b> (Utilisateur, Technicien, Administrateur, Capteur externe, Réseau…).</li>
+        <li><b>Identifier les cas d’utilisation</b> (verbe + complément : “Démarrer”, “Mesurer la tension”, “Afficher l’état”…).</li>
+        <li><b>Tracer le système</b> (rectangle) et placer les cas d’utilisation à l’intérieur (ovales).</li>
+        <li><b>Relier chaque acteur</b> aux cas correspondants (traits).</li>
+        <li><b>Ajouter des relations</b> si besoin : <b>include</b> (obligatoire) / <b>extend</b> (optionnel).</li>
+        <li><b>Vérifier</b> : tout cas d’utilisation doit aider à réaliser la mission, et respecter les exigences.</li>
+      </ol>
+      <div class="note">
+        <b>Astuce :</b> un cas d’utilisation = <b>ce que l’acteur veut obtenir du système</b>.
+      </div>
+    </div>
+
+    <div>
+      <button onclick="toggle('img4')">Afficher / Masquer l’exemple (image)</button>
+      <div id="img4" class="hidden">
+        <img src="images/Créer un diagramme de cas d'utilisation.png" alt="Créer un diagramme de cas d'utilisation">
+      </div>
+
+      <div class="question">🔴 Question : Quels cas d’utilisation sont indispensables ?</div>
+      <button class="smallbtn" onclick="toggle('rep4')">Afficher / Masquer la réponse</button>
+      <div id="rep4" class="reponse hidden">
+        Les cas indispensables sont ceux <b>sans lesquels la mission principale n’est pas réalisée</b>
+        (ex. démarrer/arrêter, mesurer, commander, sécuriser, afficher une information essentielle…).
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================== ANIMATION ================== -->
+<div class="section">
+  <h2>🎬 Animation pédagogique – Construire un dossier d’analyse</h2>
+  <p>Cette animation montre un ordre logique de construction (contexte → mission → exigences → cas d’utilisation).</p>
+  <button onclick="lancerAnimation()">▶ Lancer l’animation</button>
+  <p id="animTxt" style="font-size:26px;font-weight:bold;margin-top:14px;"></p>
+</div>
+
+<!-- ================== QCM ================== -->
+<div class="section">
+  <h2>📝 QCM – Auto-évaluation (auto-correction)</h2>
+
+  <form>
+    <p><b>1. Le diagramme de contexte sert surtout à :</b></p>
+    <label><input type="radio" name="q1"> Décrire les composants internes</label><br>
+    <label><input type="radio" name="q1" id="q1ok"> Montrer les interactions avec l’extérieur</label><br><br>
+
+    <p><b>2. Une exigence est :</b></p>
+    <label><input type="radio" name="q2" id="q2ok"> Une contrainte/performance à respecter</label><br>
+    <label><input type="radio" name="q2"> Une mission globale</label><br><br>
+
+    <p><b>3. Le diagramme de mission répond à :</b></p>
+    <label><input type="radio" name="q3" id="q3ok"> Pourquoi le système existe</label><br>
+    <label><input type="radio" name="q3"> Comment il est fabriqué</label><br><br>
+
+    <p><b>4. Les acteurs et interactions utilisateur-système sont surtout dans :</b></p>
+    <label><input type="radio" name="q4" id="q4ok"> Le diagramme de cas d’utilisation</label><br>
+    <label><input type="radio" name="q4"> Le diagramme des exigences</label><br><br>
+
+    <button type="button" onclick="corriger()">Corriger</button>
+    <p id="resultat" style="font-size:26px;font-weight:bold;"></p>
+  </form>
+</div>
+
+<!-- ================== MODE ENSEIGNANT ================== -->
+<div class="section">
+  <h2>🔐 Accès Enseignant</h2>
+  <p>Entrer le mot de passe (masqué) pour afficher la zone enseignant.</p>
+
+  <input type="password" id="mdp" placeholder="Mot de passe enseignant">
+  <button onclick="verifierMDP()">Valider</button>
+  <p id="msgEns" style="color:red;margin-top:10px;"></p>
+
+  <div id="enseignant" class="hidden teacherBox">
+    <div class="teacherTag">👨‍🏫 Mode Enseignant activé</div>
+    <p><b>Conseils de conduite de séance :</b></p>
+    <ul>
+      <li>Demander aux élèves de proposer 2 acteurs externes avant d’afficher l’image.</li>
+      <li>Faire formuler une exigence sous forme “Le système doit…” + critère mesurable.</li>
+      <li>Faire écrire 3 cas d’utilisation (verbe + complément).</li>
+      <li>Utiliser le QCM en fin de séance (3–5 minutes).</li>
+    </ul>
+    <p><b>Code enseignant utilisé :</b> 28112004</p>
+  </div>
+</div>
+
+<footer>
+  <b>M. BLORFAN – Analyse fonctionnelle – STI2D / SII</b>
+</footer>
+
+<script>
+/* ============ OUTILS UI ============ */
+function toggle(id){
+  const el=document.getElementById(id);
+  el.classList.toggle("hidden");
+}
+
+/* ============ ANIMATION ============ */
+let etapes=[
+  "1) Construire le diagramme de contexte (acteurs + flux)",
+  "2) Formuler la mission principale (service rendu)",
+  "3) Écrire les exigences (claires + mesurables + vérifiables)",
+  "4) Définir les cas d’utilisation (acteurs → fonctions)",
+  "✅ Dossier cohérent : Contexte ↔ Mission ↔ Exigences ↔ Cas d’utilisation"
+];
+let i=0, inter=null;
+
+function lancerAnimation(){
+  i=0;
+  const p=document.getElementById("animTxt");
+  p.innerHTML="";
+  if(inter) clearInterval(inter);
+  inter=setInterval(()=>{
+    if(i<etapes.length){ p.innerHTML=etapes[i++]; }
+    else clearInterval(inter);
+  },1300);
+}
+
+/* ============ QCM ============ */
+function corriger(){
+  let score=0;
+  if(document.getElementById("q1ok").checked) score++;
+  if(document.getElementById("q2ok").checked) score++;
+  if(document.getElementById("q3ok").checked) score++;
+  if(document.getElementById("q4ok").checked) score++;
+  document.getElementById("resultat").innerHTML="✅ Score : "+score+" / 4";
+}
+
+/* ============ MODE ENSEIGNANT (mdp masqué) ============ */
+function verifierMDP(){
+  const mdp=document.getElementById("mdp").value;
+  if(mdp==="28112004"){
+    document.getElementById("enseignant").classList.remove("hidden");
+    document.getElementById("msgEns").innerHTML="";
+  }else{
+    document.getElementById("msgEns").innerHTML="❌ Mot de passe incorrect";
+  }
+  document.getElementById("mdp").value="";
+}
+
+/* ================= PROTECTIONS (pédagogiques) =================
+   NOTE : sur le web, aucune protection n’est inviolable,
+   mais ceci suffit pour un usage scolaire (anti-copie, anti-clic droit, anti-raccourcis).
+*/
+document.addEventListener("contextmenu",e=>e.preventDefault());
+
+document.addEventListener("keydown",e=>{
+  const k = (e.key||"").toLowerCase();
+  if(
+    (e.ctrlKey && ["c","v","u","s","p"].includes(k)) ||
+    e.key==="F12" || e.key==="F11"
+  ){
+    e.preventDefault();
+    alert("⛔ Action interdite");
+  }
+});
+
+window.onbeforeprint=()=>false;
+
+/* Détection simple devtools (non absolue) */
+setInterval(()=>{
+  if(window.outerWidth - window.innerWidth > 200){
+    document.body.innerHTML="<h1 style='color:red;text-align:center'>⛔ Accès interdit</h1>";
+  }
+},1000);
+</script>
+
+</body>
+</html>
